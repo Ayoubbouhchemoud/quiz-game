@@ -111,7 +111,8 @@ export function useGame(gameCode?: string): UseGameReturn {
       await refreshAll(gameData.id)
       setIsLoading(false)
     })()
-  }, [gameCode])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameCode, refreshAll])
 
   useEffect(() => {
     if (!gameId) return
