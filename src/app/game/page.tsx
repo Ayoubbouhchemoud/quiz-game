@@ -54,6 +54,7 @@ function LoadingState({ message }: { message: string }) {
 }
 
 function ErrorState({ message, onGoHome }: { message: string; onGoHome: () => void }) {
+  const { t } = useLanguage()
   return (
     <PageShell>
       <div className="flex flex-col items-center gap-6 text-center max-w-sm">
@@ -77,7 +78,7 @@ function ErrorState({ message, onGoHome }: { message: string; onGoHome: () => vo
           onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
           onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)'}
         >
-          Go Home
+          {t.goHome}
         </button>
       </div>
     </PageShell>
@@ -147,6 +148,7 @@ function GameContent() {
       return
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRevealCountdown(REVEAL_TIME_SECONDS)
 
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current)
@@ -191,7 +193,7 @@ function GameContent() {
 
   if (isLoading) return <LoadingState message={t.loading} />
   if (error && !game) return <ErrorState message={error} onGoHome={() => router.push('/')} />
-  if (!game) return <LoadingState message={t.gameNotFound} />
+  if (!game) return <ErrorState message={t.gameNotFound} onGoHome={() => router.push('/')} />
   if (game.status === 'results') return <LoadingState message={t.loadingResults} />
 
   return (

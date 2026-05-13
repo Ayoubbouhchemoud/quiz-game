@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import ResultsScreen from '@/components/ResultsScreen'
 import AdBanner from '@/components/AdBanner'
 import { supabase } from '@/lib/supabase'
+import { generateRoomCode } from '@/lib/game'
 
 function getStoredPlayer() {
   if (typeof window === 'undefined') return null
@@ -30,9 +31,7 @@ function ResultsContent() {
   const handlePlayAgain = async () => {
     if (!currentPlayer || !game || !computedIsHost) return
 
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-    let newCode = ''
-    for (let i = 0; i < 6; i++) newCode += chars[Math.floor(Math.random() * chars.length)]
+    const newCode = generateRoomCode()
 
     const { data: existing } = await supabase
       .from('games')
