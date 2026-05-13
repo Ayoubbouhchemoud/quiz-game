@@ -181,6 +181,7 @@ function OptionButton({
     <button
       onClick={onClick}
       disabled={isDisabled}
+      aria-pressed={isSelected}
       className="w-full text-left rounded-xl transition-all duration-150 group"
       style={baseStyle}
       onMouseEnter={e => {

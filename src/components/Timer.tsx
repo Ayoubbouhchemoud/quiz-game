@@ -24,10 +24,12 @@ export default function Timer({ fraction, remaining }: TimerProps) {
   return (
     <div className="flex flex-col items-center gap-0">
       <div
+        role="timer"
+        aria-label={`${remaining} seconds remaining`}
         className={isUrgent ? 'animate-timer-urgent' : ''}
         style={{ filter: `drop-shadow(0 0 8px ${glowColor})` }}
       >
-        <svg width="88" height="88" viewBox="0 0 88 88">
+        <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
           {/* Track */}
           <circle
             cx="44" cy="44" r={radius}

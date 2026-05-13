@@ -31,15 +31,13 @@ function ResultsContent() {
   const handlePlayAgain = async () => {
     if (!currentPlayer || !game || !computedIsHost) return
 
-    const newCode = generateRoomCode()
-
-    const { data: existing } = await supabase
-      .from('games')
-      .select('id')
-      .eq('code', newCode)
-      .maybeSingle()
-
-    if (existing) { handlePlayAgain(); return }
+    let newCode = generateRoomCode()
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const { data: existing } = await supabase
+        .from('games').select('id').eq('code', newCode).maybeSingle()
+      if (!existing) break
+      newCode = generateRoomCode()
+    }
 
     const { data: newGame } = await supabase
       .from('games')
