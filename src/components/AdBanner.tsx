@@ -47,15 +47,14 @@ export default function AdBanner({ unitId = TEST_BANNER_ID }: AdBannerProps) {
 
   const bannerSlot = (
     <div
-      className="flex items-center justify-center"
-      style={{ width: 320, height: 50 }}
+      className="flex items-center justify-center w-full"
+      style={{ maxWidth: 320, height: 50 }}
     >
       <div
-        className="flex items-center justify-center gap-2 rounded-lg"
+        className="flex items-center justify-center gap-2 rounded-lg w-full"
         style={{
           backgroundColor: 'rgba(255,255,255,0.03)',
           border: '1px solid rgba(255,255,255,0.06)',
-          width: 320,
           height: 50,
         }}
       >
@@ -67,7 +66,7 @@ export default function AdBanner({ unitId = TEST_BANNER_ID }: AdBannerProps) {
   )
 
   return (
-    <div className="flex justify-center py-2">
+    <div className="flex justify-center py-2 px-4">
       {loaded ? (
         <div id="admob-banner" style={{ width: 320, height: 50 }} />
       ) : (

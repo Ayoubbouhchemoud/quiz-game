@@ -42,7 +42,7 @@ export default function Lobby({ code, players, isHost, onStartGame, canStart, on
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(code)
+    navigator.clipboard.writeText(code).catch(() => {})
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }

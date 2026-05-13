@@ -53,17 +53,19 @@ export default function SettingsPage() {
               boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
             }}
           >
-            <label
+            <p
+              id="lang-group-label"
               className="block text-xs font-semibold tracking-wider uppercase mb-4"
               style={{ color: 'rgba(255,255,255,0.35)' }}
             >
               {t.selectLanguage}
-            </label>
-            <div className="space-y-2">
+            </p>
+            <div role="group" aria-labelledby="lang-group-label" className="space-y-2">
               {availableLangs.map(({ value, label }) => (
                 <button
                   key={value}
                   onClick={() => setLang(value)}
+                  aria-pressed={lang === value}
                   className="w-full py-3 px-4 rounded-xl text-left transition-all duration-150 cursor-pointer flex items-center justify-between"
                   style={
                     lang === value

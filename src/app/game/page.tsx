@@ -34,8 +34,8 @@ function PageShell({ children }: { children: React.ReactNode }) {
 function LoadingState({ message }: { message: string }) {
   return (
     <PageShell>
-      <div className="flex flex-col items-center gap-4">
-        <div className="flex gap-1.5">
+      <div role="status" aria-label={message || 'Loading'} className="flex flex-col items-center gap-4">
+        <div className="flex gap-1.5" aria-hidden="true">
           {[0, 1, 2].map(i => (
             <span
               key={i}
@@ -66,7 +66,7 @@ function ErrorState({ message, onGoHome }: { message: string; onGoHome: () => vo
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
           </svg>
         </div>
-        <p style={{ color: '#fb7185', fontWeight: 600 }}>{message}</p>
+        <p role="alert" style={{ color: '#fb7185', fontWeight: 600 }}>{message}</p>
         <button
           onClick={onGoHome}
           className="px-6 py-3 rounded-xl font-medium text-sm transition-all duration-150 cursor-pointer"
