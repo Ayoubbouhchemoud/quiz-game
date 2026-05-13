@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Claude Code local settings (may contain local paths/IPs)
 .claude/
+
+# iOS credentials — fill in SUPABASE_URL and SUPABASE_ANON_KEY from your Supabase project settings
+ios/QuizGame/Utilities/Constants.swift
