@@ -3,9 +3,10 @@
 import { useEffect, useState, useCallback } from 'react'
 import { supabase } from '@/lib/supabase'
 import { Game, Player, Question, Answer, StoredPlayer } from '@/types'
-import { TOTAL_ROUNDS } from '@/lib/questions'
+import { TOTAL_ROUNDS, ROUND_TIME_SECONDS } from '@/lib/questions'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { getQuestions, Language, RawQuestion } from '@/lib/i18n'
+import { calculateScore } from '@/lib/game'
 
 const STORAGE_KEY = 'quiz_player'
 
@@ -85,6 +86,7 @@ export function useGame(gameCode?: string): UseGameReturn {
   useEffect(() => {
     if (!gameCode) return
     const stored = getStoredPlayer()
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!stored) { setIsLoading(false); return }
 
     setIsLoading(true)
@@ -337,7 +339,7 @@ export function useGame(gameCode?: string): UseGameReturn {
 
       const { data: roundAnswers } = await supabase
         .from('answers')
-        .select('player_id, selected_index')
+        .select('player_id, selected_index, time_taken_ms')
         .eq('question_id', question.id)
 
       if (roundAnswers) {
@@ -350,9 +352,10 @@ export function useGame(gameCode?: string): UseGameReturn {
               .single()
 
             if (player) {
+              const points = calculateScore(true, answer.time_taken_ms, ROUND_TIME_SECONDS * 1000)
               await supabase
                 .from('players')
-                .update({ score: (player as Player).score + 10 })
+                .update({ score: (player as Player).score + points })
                 .eq('id', answer.player_id)
             }
           }

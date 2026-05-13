@@ -77,7 +77,7 @@ export default function QuestionCard({
           {displayCategory}
         </span>
         <div className="flex items-center gap-1.5">
-          {players.map((p, i) => {
+          {players.map((p) => {
             const answered = answers.some(a => a.player_id === p.id && a.question_id === question.id)
             return (
               <div
