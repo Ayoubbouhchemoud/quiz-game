@@ -129,6 +129,7 @@ function GameContent() {
     } else {
       timer.reset(ROUND_TIME_SECONDS)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- timer.reset is stable (useCallback); adding `game` reruns on every field, breaking round isolation
   }, [game?.id, game?.current_round, game?.status])
 
   useEffect(() => {
@@ -138,6 +139,7 @@ function GameContent() {
       advanceCalledRef.current = true
       advanceRound()
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- advanceRound is recreated each render; adding it causes spurious re-runs; advanceCalledRef guards against double-calls
   }, [isAllAnswered, timer.isExpired, game?.status, isHost])
 
   const [revealCountdown, setRevealCountdown] = useState(REVEAL_TIME_SECONDS)
@@ -176,6 +178,7 @@ function GameContent() {
       clearInterval(interval)
       if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- advanceRound not memoized; see effect above
   }, [game?.id, game?.current_round, game?.status, isHost])
 
   useEffect(() => {
